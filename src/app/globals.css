@@ -55,7 +55,7 @@
 
 @layer utilities {
   .manga-card {
-    @apply bg-white dark:bg-[#3a3a3a] border-4 border-[#2f2f2f] dark:border-white/10 shadow-[8px_8px_0px_#2f2f2f] dark:shadow-[8px_8px_0px_rgba(255, 255, 255, 0.1)];
+    @apply bg-white dark:bg-[#3a3a3a] border-4 border-[#2f2f2f] dark:border-white/10 shadow-[8px_8px_0px_#2f2f2f] dark:shadow-[8px_8px_0px_rgba(255,255,255,0.1)];
   }
 
   .manga-card-red {
