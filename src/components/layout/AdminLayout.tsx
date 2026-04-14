@@ -7,7 +7,7 @@ import {
   LayoutDashboard, Calendar, Newspaper, Image as ImageIcon,
   Users, Settings, LogOut, Menu, X,
   Briefcase, Banknote, MessageSquare, Globe, FileText,
-  Search, Hand, ExternalLink, Sword, Star, Info, Layout
+  Search, Hand, ExternalLink, Sword, Star, Info, Layout, UserPlus
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +19,7 @@ const navItems = [
   { href: "/admin/dashboard/berita", label: "News", icon: Newspaper },
   { href: "/admin/dashboard/galeri", label: "Gallery", icon: ImageIcon },
   { href: "/admin/dashboard/organisasi", label: "Org Structure", icon: Briefcase },
+  { href: "/admin/dashboard/membership", label: "Member Requests", icon: UserPlus },
   { href: "/admin/dashboard/anggota", label: "Members", icon: Users },
   { href: "/admin/dashboard/keuangan", label: "Finance", icon: Banknote },
   { href: "/admin/dashboard/footer", label: "Footer", icon: Layout },

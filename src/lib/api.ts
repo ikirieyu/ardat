@@ -538,3 +538,60 @@ export async function updateMessageStatus(id: string, is_read: boolean) {
   if (error) throw error;
   return data;
 }
+
+// ── Membership Requests (Pendaftaran Anggota) ──
+export async function fetchMemberRequests() {
+  const { data, error } = await supabase.from("member_requests").select("*").order("created_at", { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function addMemberRequest(payload: any) {
+  const { data, error } = await supabase.from("member_requests").insert({ ...payload, status: 'pending' }).select().single();
+  if (error) throw error;
+  return data;
+}
+
+export async function updateMemberRequestStatus(id: string, status: 'approved' | 'rejected') {
+  const { data, error } = await supabase.from("member_requests").update({ status }).eq("id", id).select().single();
+  if (error) throw error;
+  return data;
+}
+
+export async function approveMemberRequest(requestId: string) {
+  // 1. Get request data
+  const { data: request, error: fetchErr } = await supabase.from("member_requests").select("*").eq("id", requestId).single();
+  if (fetchErr) throw fetchErr;
+
+  // 2. Insert into members
+  // Based on migration schema and CitizenModal:
+  const memberPayload = {
+    name: request.name,
+    dusun: request.dusun,
+    rt: request.rt,
+    phone: request.phone,
+    photo: request.photo,
+    category: 'kampung', // Changed from Pemuda to satisfy check constraint (kampung/perantau)
+    is_board: false,
+    status_aktif: true   // Using the correct column name from migration
+  };
+  
+  const { error: insertErr } = await supabase.from("members").insert(memberPayload);
+  
+  if (insertErr) {
+    console.error("MEMBER_INSERT_CRITICAL_FAILURE:", insertErr);
+    throw insertErr;
+  }
+
+  // 3. Update request status to approved
+  const { error: updateErr } = await supabase.from("member_requests").update({ status: 'approved' }).eq("id", requestId);
+  if (updateErr) throw updateErr;
+
+  return true;
+}
+
+export async function deleteMemberRequest(id: string) {
+  const { error } = await supabase.from("member_requests").delete().eq("id", id);
+  if (error) throw error;
+  return true;
+}

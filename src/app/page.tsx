@@ -140,7 +140,7 @@ export default function Home() {
                </div>
 
                <div className="flex overflow-x-auto snap-x snap-mandatory pb-8 md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 no-scrollbar -mx-6 px-6 md:mx-0 md:px-0">
-                  {events.slice(0, 6).map((ev, i) => (
+                  {events.slice(0, 3).map((ev, i) => (
                      <Link href={`/kegiatan/${ev.slug}`} key={ev.id} className="block group flex-shrink-0 w-[75vw] sm:w-[45vw] md:w-auto snap-center">
                         <motion.div
                            whileHover={{ rotate: 1, scale: 1.02 }}
@@ -163,6 +163,14 @@ export default function Home() {
                         </motion.div>
                      </Link>
                   ))}
+               </div>
+
+               <div className="mt-16 md:mt-20 text-center">
+                  <Link href="/kegiatan">
+                     <MangaButton variant="outline" className="w-full md:w-auto">
+                        LIHAT SEMUA KEGIATAN <ArrowUpRight className="inline-block ml-2 w-5 h-5" />
+                     </MangaButton>
+                  </Link>
                </div>
             </div>
          </section>
@@ -231,6 +239,13 @@ export default function Home() {
                            <div className="absolute inset-0 halftone opacity-[0.05] pointer-events-none" />
                         </div>
                      ))}
+                  </div>
+                  <div className="mt-12 text-center">
+                     <Link href="/galeri">
+                        <MangaButton variant="outline" className="w-full md:w-auto">
+                           LIHAT SEMUA GALERI <ArrowUpRight className="inline-block ml-2 w-5 h-5" />
+                        </MangaButton>
+                     </Link>
                   </div>
                </div>
 

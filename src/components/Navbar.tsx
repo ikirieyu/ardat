@@ -9,12 +9,13 @@ import { cn } from "@/lib/utils";
 import { useSettings } from "@/lib/settings-store";
 
 const navLinks = [
-  { href: "/", label: "HOME" },
-  { href: "/tentang", label: "INTEL" },
-  { href: "/kegiatan", label: "OPS" },
-  { href: "/berita", label: "VOICE" },
-  { href: "/galeri", label: "LOGS" },
-  { href: "/keuangan", label: "VAULT", feature: "finance" },
+  { href: "/", label: "BERANDA" },
+  { href: "/tentang", label: "TENTANG" },
+  { href: "/kegiatan", label: "KEGIATAN" },
+  { href: "/berita", label: "BERITA" },
+  { href: "/galeri", label: "GALERI" },
+  { href: "/keuangan", label: "KEUANGAN", feature: "finance" },
+  { href: "/kontak", label: "KONTAK" },
 ];
 
 export default function Navbar() {
@@ -50,11 +51,9 @@ export default function Navbar() {
       <div className="page-container flex items-center justify-between px-6 relative z-10">
         {/* Logo: Tactical Command */}
         <Link href="/" className="flex items-center gap-3 group cursor-pointer">
-          <div className="p-1 px-2 bg-[#00be9c] border-2 border-black -skew-x-12 shadow-[4px_4px_0px_#000] group-hover:bg-[#2b7b82] transition-all flex items-center justify-center overflow-hidden">
-            <img src="/dark_logo.png" alt="ARDAT LOGO" className="h-8 w-8 object-contain drop-shadow-[2px_2px_0px_rgba(0,0,0,0.5)]" />
-          </div>
-          <span className="font-poppins font-black text-2xl tracking-tighter italic uppercase text-white group-hover:scale-105 transition-all">
-            <span className="text-white">AR</span><span className="text-[#00be9c]"> DAT</span>
+          <img src="/dark_logo.png" alt="ARDAT LOGO" className="h-12 w-12 md:h-16 md:w-16 object-contain transition-all group-hover:scale-110 drop-shadow-[2px_2px_0px_rgba(0,0,0,0.5)]" />
+          <span className="font-poppins font-black text-3xl md:text-4xl tracking-tighter italic uppercase text-white transition-all">
+            <span className="text-white">AR</span><span className="text-[#00be9c]">DAT</span>
           </span>
         </Link>
 
@@ -70,7 +69,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "px-6 py-2 text-xs font-black italic tracking-widest transition-all relative border-2 border-transparent hover:border-[#2b7b82] hover:-skew-x-12",
+                  "px-4 py-2 text-[10px] md:text-xs font-black italic tracking-widest transition-all relative border-2 border-transparent hover:border-[#2b7b82] hover:-skew-x-12",
                   isActive
                     ? "text-[#00be9c] -skew-x-12 bg-white/5 border-[#00be9c]"
                     : "text-gray-400 hover:text-white"
@@ -85,12 +84,12 @@ export default function Navbar() {
         {/* Right Actions */}
         <div className="flex items-center gap-4">
 
-          {/* CTA: Initiate Operation */}
+          {/* CTA: Join the Squadron */}
           <Link
-            href="/kontak"
+            href="/gabung"
             className="hidden sm:flex items-center gap-2 px-6 py-3 bg-[#923524] text-white font-black italic uppercase text-xs border-4 border-black shadow-[6px_6px_0px_#000] active:shadow-none active:translate-x-1 active:translate-y-1 transition-all"
           >
-            INITIATE OPS <Zap size={14} className="fill-current text-[#ffb0ab]" />
+            GABUNG <Zap size={14} className="fill-current text-[#ffb0ab]" />
           </Link>
 
           {/* Mobile Menu Button */}
@@ -131,10 +130,10 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link
-                href="/kontak"
+                href="/gabung"
                 className="mt-4 px-6 py-4 bg-[#923524] text-white font-black italic uppercase text-center border-4 border-black shadow-[6px_6px_0px_#000]"
               >
-                INITIATE OPS
+                GABUNG
               </Link>
             </div>
           </motion.div>
