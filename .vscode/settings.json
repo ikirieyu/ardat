@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "inputs": [],
+    "servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp",
+        "headers": {
+          "Authorization": "Bearer ctx7sk-ab16a00e-828f-487b-a674-cb325f9c932e"
+        }
+      }
+    }
+  }
+}

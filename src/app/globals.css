@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+
+  --color-primary: #2b7b82;
+  --color-secondary: #86a2ae;
+  --color-accent: #f4ceaa;
+  --color-accent-dark: #dfb277;
+  --color-cream: #fff9e5;
+  --color-coal: #2f2f2f;
+  --color-mint: #00be9c;
+  --color-rust: #923524;
+  --color-clay: #a7564c;
+  --color-pinkish: #ffb0ab;
+
+  /* Map theme colors to use CSS variables for compatibility with @apply */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border-color);
+}
+
+@layer base {
+  :root {
+    --background: #fff9e5;
+    --foreground: #2f2f2f;
+    --border-color: #2f2f2f;
+    --primary: #2b7b82;
+    --secondary: #86a2ae;
+    --accent: #f4ceaa;
+  }
+
+  .dark {
+    --background: #2f2f2f;
+    --foreground: #fff9e5;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --primary: #00be9c;
+    --secondary: #697186;
+    --accent: #dfb277;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border-color);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .manga-card {
+    @apply bg-white dark:bg-[#3a3a3a] border-4 border-[#2f2f2f] dark:border-white/10 shadow-[8px_8px_0px_#2f2f2f] dark:shadow-[8px_8px_0px_rgba(255, 255, 255, 0.1)];
+  }
+
+  .manga-card-red {
+    @apply bg-white dark:bg-[#3a3a3a] border-4 border-[#2f2f2f] dark:border-white/10 shadow-[8px_8px_0px_#923524];
+  }
+
+  .manga-card-teal {
+    @apply bg-white dark:bg-[#3a3a3a] border-4 border-[#2f2f2f] dark:border-white/10 shadow-[8px_8px_0px_#2b7b82];
+  }
+
+  .halftone {
+    background-image: radial-gradient(circle, #2f2f2f 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+
+  .halftone-white {
+    background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+
+  .glass-card {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-8 md:px-12 lg:px-20;
+  }
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2) format('woff2');
+}
