@@ -1,4 +1,4 @@
-# ⚡ ARDAT SQUADRON // TACTICAL_COMMAND_PLATFORM
+# ⚡ ARDAT COMMUNITY
 
 <div align="center">
   <img src="https://img.shields.io/badge/VERSION-V2.0.4--STABLE-00be9c?style=for-the-badge&logoColor=white" />
