@@ -70,6 +70,6 @@ Mengusung konsep **"Visual Impact Management"**. Setiap elemen UI dirancang untu
 
 <div align="center">
   <p><strong>DESIGNED & DEVELOPED BY</strong></p>
-  <h3>ikirieyu // ARDAT_DEV_OPS</h3>
-  <p>© 2026 ARDAT SQUADRON. ALL OPS RESERVED.</p>
+  <h3>ikirieyu</h3>
+  <p>© 2026 ARDAT COMMUNITY. ALL RIGHTS RESERVED.</p>
 </div>
