@@ -7,6 +7,10 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder
 const supabaseKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dummy"; // Valid-looking JWT format for createClient
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dummy";
+
+if (!process.env.NEXT_PUBLIC_SUPABASE_URL && typeof window !== 'undefined') {
+  console.warn("⚠️ ARDAT_COMMAND: Supabase URL missing. Using placeholder. Ensure Vercel Env Vars are set and RE-DEPLOYED.");
+}
 
 export const supabase = createClient(supabaseUrl, supabaseKey);
