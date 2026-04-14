@@ -1,5 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
+// ARDAT_SQUADRON_MAINTENANCE_ID: 172401
+
 // Note: Supplying fallback empty strings to prevent build issues, but it will error without real env vars.
 // The user provided NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY in .env.local, so we fallback to that if ANON_KEY is not present.
 // Fallback to dummy values for build-time safety if env vars are missing
