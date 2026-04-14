@@ -168,28 +168,27 @@ export default function JoinPage() {
                       </div>
 
                       {/* Location Data */}
-                      <div className="grid grid-cols-2 gap-6">
-                        <div>
-                          <label className={labelClass}><MapPin size={14} /> SEKTOR_DUSUN</label>
-                          <select 
-                            value={form.dusun}
-                            onChange={e => setForm({...form, dusun: e.target.value})}
-                            className={inputClass}
-                          >
-                            <option value="Daracana">DARACANA</option>
-                            <option value="Tugujaya">TUGUJAYA</option>
-                          </select>
-                        </div>
-                        <div>
-                          <label className={labelClass}><Hash size={14} /> NOMOR_RT</label>
-                          <input 
-                            required
-                            value={form.rt}
-                            onChange={e => setForm({...form, rt: e.target.value})}
-                            placeholder="CONTOH: MEKARBAKTI..."
-                            className={inputClass}
-                          />
-                        </div>
+                      <div>
+                        <label className={labelClass}><MapPin size={14} /> SEKTOR_DUSUN</label>
+                        <select 
+                          value={form.dusun}
+                          onChange={e => setForm({...form, dusun: e.target.value})}
+                          className={inputClass}
+                        >
+                          <option value="Daracana">DARACANA</option>
+                          <option value="Tugujaya">TUGUJAYA</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className={labelClass}><Hash size={14} /> NOMOR_RT</label>
+                        <input 
+                          required
+                          value={form.rt}
+                          onChange={e => setForm({...form, rt: e.target.value})}
+                          placeholder="CONTOH: MEKARBAKTI..."
+                          className={inputClass}
+                        />
                       </div>
 
                       {/* Comms Link */}
