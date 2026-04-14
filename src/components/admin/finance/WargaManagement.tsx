@@ -15,6 +15,7 @@ interface Warga {
   name: string;
   dusun: string;
   rt?: string;
+  phone?: string;
   category: "perantau" | "kampung";
   status_aktif: boolean;
   is_board: boolean;
@@ -36,6 +37,7 @@ export function WargaManagement() {
 
   const [formData, setFormData] = useState({
     name: "",
+    phone: "",
     dusun: "Daracana",
     rt: "",
     category: "kampung" as "perantau" | "kampung",
@@ -65,7 +67,7 @@ export function WargaManagement() {
       }
       setIsModalOpen(false);
       setEditingWarga(null);
-      setFormData({ name: "", dusun: "Daracana", rt: "", category: "kampung" as any, status_aktif: true });
+      setFormData({ name: "", phone: "", dusun: "Daracana", rt: "", category: "kampung" as any, status_aktif: true });
       loadData();
     } catch (err) {
       toast.error("COMMIT_FAILURE");
